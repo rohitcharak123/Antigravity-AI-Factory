@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast Premium Weather</title>
+    <style>
+        :root {
+            --primary: #4facfe;
+            --secondary: #00f2fe;
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 900px;
+            height: 600px;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar {
+            width: 250px;
+            padding: 40px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+
+        .main-view {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .current-weather {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .temp-large {
+            font-size: 80px;
+            font-weight: 200;
+            margin: 0;
+        }
+
+        .city-name {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .forecast {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 100px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .forecast-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .forecast-temp {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .weather-icon {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">SkyCast</div>
+            <input type="text" class="search-box" placeholder="Search City..." value="Jammu">
+            <div style="margin-top: auto; font-size: 12px; opacity: 0.5;">
+                Powered by AI Software Factory
+            </div>
+        </div>
+        <div class="main-view">
+            <div class="current-weather">
+                <div>
+                    <div class="city-name">Jammu, IN</div>
+                    <div style="opacity: 0.7;">Mostly Clear</div>
+                    <h1 class="temp-large">32°C</h1>
+                </div>
+                <div class="weather-icon">☀️</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">HUMIDITY</span>
+                    <span class="stat-value">45%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">WIND SPEED</span>
+                    <span class="stat-value">12 km/h</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">VISIBILITY</span>
+                    <span class="stat-value">10 km</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 20px;">5-Day Forecast</h3>
+                <div class="forecast">
+                    <div class="forecast-card">
+                        <div>Mon</div>
+                        <div class="weather-icon">🌤️</div>
+                        <div class="forecast-temp">34°C</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div>Tue</div>
+                        <div class="weather-icon">☀️</div>
+                        <div class="forecast-temp">35°C</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div>Wed</div>
+                        <div class="weather-icon">🌥️</div>
+                        <div class="forecast-temp">31°C</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div>Thu</div>
+                        <div class="weather-icon">🌦️</div>
+                        <div class="forecast-temp">28°C</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div>Fri</div>
+                        <div class="weather-icon">🌧️</div>
+                        <div class="forecast-temp">26°C</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

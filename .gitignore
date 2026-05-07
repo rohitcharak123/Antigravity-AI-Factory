@@ -1,0 +1,13 @@
+.env
+.venv
+venv
+__pycache__/
+*.pyc
+generated_project/
+test_output/
+*.db
+.DS_Store
+node_modules/
+dist/
+build/
+.history/

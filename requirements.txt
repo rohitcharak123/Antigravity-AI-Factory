@@ -1,0 +1,9 @@
+crewai
+langchain-google-genai
+langchain-openai
+litellm
+python-dotenv
+fastapi
+uvicorn
+chromadb
+pydantic
